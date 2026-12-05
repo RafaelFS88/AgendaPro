@@ -2,7 +2,7 @@ import { View } from "react-native";
 import { Screen, T, Muted, Card, Tag, Btn, Bubble } from "../ui";
 import { useApp } from "../context/AppContext";
 import { useAuth } from "../context/AuthContext";
-import { iso, addDays, brl, fmtMins } from "../lib/format";
+import { iso, addDays, brl, fmtMins, getDuration } from "../lib/format";
 import { c } from "../theme";
 
 export default function Hoje() {
@@ -23,7 +23,7 @@ export default function Hoje() {
           <Card style={{ flex: 1, flexDirection: "row", alignItems: "center", justifyContent: "space-between", borderLeftWidth: 5, borderLeftColor: a.done ? c.ok : c.saffron }}>
             <View style={{ flex: 1 }}>
               <T style={{ fontWeight: "700" }}>{cl(a.clientId).name}</T>
-              <Muted>{sv(a.serviceId).name} · {fmtMins(sv(a.serviceId).mins)}</Muted>
+              <Muted>{sv(a.serviceId).name} · {fmtMins(getDuration(sv(a.serviceId)))}</Muted>
             </View>
             {a.done ? <Tag text="Concluído" /> : <Btn title="Concluir" icon="check" onPress={() => patch(a.id, { done: true })} style={{ minHeight: 40 }} />}
           </Card>

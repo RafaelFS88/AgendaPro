@@ -8,6 +8,8 @@ export const dayLong = (s) => {
   return new Date(s + "T12:00").toLocaleDateString("pt-BR", { weekday: "long", day: "numeric", month: "long" });
 };
 
+// Handle both old format (mins) and new API format (duration_minutes)
+export const getDuration = (service) => service.duration_minutes ?? service.mins ?? 30;
 export const fmtMins = (m) => (m >= 60 ? `${Math.floor(m / 60)}h${m % 60 ? String(m % 60).padStart(2, "0") : ""}` : `${m} min`);
 
 // Horário padrão: próxima meia hora cheia, dentro do expediente (08h–20h).

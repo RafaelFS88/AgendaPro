@@ -1,5 +1,21 @@
 {
-  "dependencies": {
-    "react-native": "^0.88.1"
+  "name": "agendapro",
+  "version": "1.0.0",
+  "description": "AgendaPro - Aplicativo de agendamento para profissionais",
+  "private": true,
+  "scripts": {
+    "install:all": "npm install && cd frontend && npm install && cd ../backend && npm install",
+    "dev:backend": "cd backend && npm run dev",
+    "dev:frontend": "cd frontend && npx expo start",
+    "dev": "concurrently \"npm run dev:backend\" \"npm run dev:frontend\"",
+    "build:frontend": "cd frontend && npx expo build",
+    "db:setup": "cd backend && npm run db:setup",
+    "lint": "cd frontend && npx expo lint"
+  },
+  "devDependencies": {
+    "concurrently": "^9.0.1"
+  },
+  "engines": {
+    "node": ">=18.0.0"
   }
 }
