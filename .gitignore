@@ -10,7 +10,7 @@ web-build/
 expo-env.d.ts
 
 # DB
-setup-db.js 
+setup-db.js
 
 # Native
 .kotlin/
@@ -36,6 +36,7 @@ yarn-error.*
 # local env files
 .env*.local
 .env.example
+.env.production
 
 # typescript
 *.tsbuildinfo
@@ -45,3 +46,6 @@ example
 # generated native folders
 /ios
 /android
+
+# Vercel
+.vercel

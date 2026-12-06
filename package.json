@@ -8,7 +8,7 @@
     "dev:backend": "cd backend && npm run dev",
     "dev:frontend": "cd frontend && npx expo start",
     "dev": "concurrently \"npm run dev:backend\" \"npm run dev:frontend\"",
-    "build:frontend": "cd frontend && npx expo build",
+    "build": "cd frontend && npm run build",
     "db:setup": "cd backend && npm run db:setup",
     "lint": "cd frontend && npx expo lint"
   },

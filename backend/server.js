@@ -16,7 +16,6 @@ const appointmentRoutes = require('./src/routes/appointments');
 const pool = require('./src/config/database');
 
 const app = express();
-const PORT = process.env.PORT || 3000;
 
 // Middleware
 app.use(cors({
@@ -60,24 +59,29 @@ app.use((err, req, res, next) => {
     res.status(500).json({ error: 'Erro interno do servidor' });
 });
 
-// Start server
-app.listen(PORT, () => {
-    console.log(`🚀 Servidor rodando na porta ${PORT}`);
-    console.log(`📍 Health check: http://localhost:${PORT}/health`);
-    console.log(`🌍 Ambiente: ${process.env.NODE_ENV || 'development'}`);
-});
+// For local development
+if (process.env.NODE_ENV !== 'production') {
+    const PORT = process.env.PORT || 3000;
+    app.listen(PORT, () => {
+        console.log(`🚀 Servidor rodando na porta ${PORT}`);
+        console.log(`📍 Health check: http://localhost:${PORT}/health`);
+        console.log(`🌍 Ambiente: ${process.env.NODE_ENV || 'development'}`);
+    });
+}
 
-// Graceful shutdown
-process.on('SIGTERM', async () => {
-    console.log('SIGTERM recebido. Fechando conexões...');
-    await pool.end();
-    process.exit(0);
-});
+// Graceful shutdown (only for local development)
+if (process.env.NODE_ENV !== 'production') {
+    process.on('SIGTERM', async () => {
+        console.log('SIGTERM recebido. Fechando conexões...');
+        await pool.end();
+        process.exit(0);
+    });
 
-process.on('SIGINT', async () => {
-    console.log('SIGINT recebido. Fechando conexões...');
-    await pool.end();
-    process.exit(0);
-});
+    process.on('SIGINT', async () => {
+        console.log('SIGINT recebido. Fechando conexões...');
+        await pool.end();
+        process.exit(0);
+    });
+}
 
 module.exports = app;

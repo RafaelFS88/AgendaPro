@@ -128,12 +128,59 @@ Authorization: Bearer <JWT_TOKEN>
 
 ## 📦 Deploy
 
-### Backend (ex: Railway, Render, Fly.io)
+### Vercel (Recomendado - Monorepo)
+
+O projeto está configurado para deploy monorepo no Vercel (frontend + backend).
+
+#### 1. Pré-requisitos
+- Conta no [Vercel](https://vercel.com)
+- Banco PostgreSQL (Aiven, Neon, Supabase, etc.)
+
+#### 2. Configurar no Vercel
+1. Importe o repositório no Vercel
+2. O Vercel detectará automaticamente o `vercel.json`
+3. Configure as variáveis de ambiente:
+
+**Variáveis de Ambiente (Vercel Dashboard → Settings → Environment Variables):**
+```
+DB_HOST=seu-host-aiven
+DB_PORT=5432
+DB_NAME=agendapro
+DB_USER=seu-usuario
+DB_PASSWORD=sua-senha
+JWT_SECRET=sua-chave-secreta-super-segura
+JWT_EXPIRES_IN=7d
+FRONTEND_URL=https://seu-app.vercel.app
+NODE_ENV=production
+```
+
+#### 3. Deploy
+```bash
+# Instalar Vercel CLI
+npm i -g vercel
+
+# Login
+vercel login
+
+# Deploy preview
+vercel
+
+# Deploy produção
+vercel --prod
+```
+
+#### 4. Executar Schema do Banco
+Após o primeiro deploy, execute o schema SQL no seu banco PostgreSQL:
+```bash
+psql "postgresql://user:pass@host:port/agendapro" -f backend/src/database/schema.sql
+```
+
+### Backend (Alternativo: Railway, Render, Fly.io)
 1. Configure variáveis de ambiente
 2. Execute migrations/schema
 3. `npm start`
 
-### Frontend (EAS Build)
+### Frontend (EAS Build - Mobile Apps)
 ```bash
 cd frontend
 npm install -g eas-cli
