@@ -3,9 +3,17 @@ export const addDays = (n) => { const d = new Date(); d.setHours(12, 0, 0, 0); d
 export const brl = (v) => v.toLocaleString("pt-BR", { style: "currency", currency: "BRL" });
 export const dayName = (s) => new Date(s + "T12:00").toLocaleDateString("pt-BR", { weekday: "short" }).replace(".", "");
 export const dayLong = (s) => {
-  if (s === iso(addDays(0))) return "hoje";
-  if (s === iso(addDays(1))) return "amanhã";
-  return new Date(s + "T12:00").toLocaleDateString("pt-BR", { weekday: "long", day: "numeric", month: "long" });
+  const date = typeof s === "string" ? s.slice(0, 10) : "";
+
+  if (!date) return "data não informada";
+  if (date === iso(addDays(0))) return "hoje";
+  if (date === iso(addDays(1))) return "amanhã";
+
+  return new Date(date + "T12:00").toLocaleDateString("pt-BR", {
+    weekday: "long",
+    day: "numeric",
+    month: "long",
+  });
 };
 
 // Handle both old format (mins) and new API format (duration_minutes)

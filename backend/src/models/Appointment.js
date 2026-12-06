@@ -76,7 +76,7 @@ class Appointment {
         let paramIndex = 3;
 
         for (const [key, value] of Object.entries(updates)) {
-            if (allowedFields.includes(key)) {
+            if (allowedFields.includes(key) && value !== undefined) {
                 setClause.push(`${key} = $${paramIndex}`);
                 values.push(value);
                 paramIndex++;

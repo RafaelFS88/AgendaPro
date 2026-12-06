@@ -1,5 +1,7 @@
 // API Service for AgendaPro Frontend
-const API_BASE = __DEV__ ? 'http://localhost:3000/api' : 'https://your-production-api.com/api';
+const API_BASE = __DEV__
+    ? 'http://192.168.1.19:3000/api'
+    : 'https://your-production-api.com/api';
 
 class ApiError extends Error {
     constructor(message, status) {
@@ -109,21 +111,54 @@ export const servicesApi = {
     }),
 };
 
+const normalizeAppointment = (appointment) => ({
+    ...appointment,
+    clientId: appointment.client_id,
+    serviceId: appointment.service_id,
+});
+
 // Appointments API
 export const appointmentsApi = {
-    list: () => request('/appointments'),
-    byDate: (date) => request(`/appointments/date/${date}`),
-    upcoming: (days = 2) => request(`/appointments/upcoming?days=${days}`),
+    list: async () => {
+        const data = await request('/appointments');
+        return data.map(normalizeAppointment);
+    },
+
+    byDate: async (date) => {
+        const data = await request(`/appointments/date/${date}`);
+        return data.map(normalizeAppointment);
+    },
+
+    upcoming: async (days = 2) => {
+        const data = await request(`/appointments/upcoming?days=${days}`);
+        return data.map(normalizeAppointment);
+    },
+
     stats: () => request('/appointments/stats'),
-    get: (id) => request(`/appointments/${id}`),
-    create: (data) => request('/appointments', {
-        method: 'POST',
-        body: JSON.stringify(data),
-    }),
-    update: (id, data) => request(`/appointments/${id}`, {
-        method: 'PATCH',
-        body: JSON.stringify(data),
-    }),
+
+    get: async (id) => {
+        const data = await request(`/appointments/${id}`);
+        return normalizeAppointment(data);
+    },
+
+    create: async (data) => {
+        const created = await request('/appointments', {
+            method: 'POST',
+            body: JSON.stringify(data),
+        });
+
+        return normalizeAppointment(created);
+    },
+
+    update: async (id, data) => {
+        const updated = await request(`/appointments/${id}`, {
+            method: 'PATCH',
+            body: JSON.stringify(data),
+        });
+
+        return normalizeAppointment(updated);
+    },
+
     delete: (id) => request(`/appointments/${id}`, {
         method: 'DELETE',
     }),

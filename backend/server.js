@@ -1,18 +1,19 @@
-import express from 'express';
-import cors from 'cors';
-import dotenv from 'dotenv';
+
+const express = require('express');
+const cors = require('cors');
+const dotenv = require('dotenv');
 
 // Load environment variables
 dotenv.config();
 
 // Import routes
-import authRoutes from './src/routes/auth.js';
-import clientRoutes from './src/routes/clients.js';
-import serviceRoutes from './src/routes/services.js';
-import appointmentRoutes from './src/routes/appointments.js';
+const authRoutes = require('./src/routes/auth');
+const clientRoutes = require('./src/routes/clients');
+const serviceRoutes = require('./src/routes/services');
+const appointmentRoutes = require('./src/routes/appointments');
 
 // Import database pool for health check
-import pool from './src/config/database.js';
+const pool = require('./src/config/database');
 
 const app = express();
 const PORT = process.env.PORT || 3000;
@@ -28,9 +29,17 @@ app.use(express.json());
 app.get('/health', async (req, res) => {
     try {
         await pool.query('SELECT 1');
-        res.json({ status: 'ok', database: 'connected', timestamp: new Date().toISOString() });
+        res.json({
+            status: 'ok',
+            database: 'connected',
+            timestamp: new Date().toISOString()
+        });
     } catch (error) {
-        res.status(503).json({ status: 'error', database: 'disconnected', error: error.message });
+        res.status(503).json({
+            status: 'error',
+            database: 'disconnected',
+            error: error.message
+        });
     }
 });
 
@@ -71,4 +80,4 @@ process.on('SIGINT', async () => {
     process.exit(0);
 });
 
-export default app;
+module.exports = app;

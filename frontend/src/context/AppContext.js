@@ -63,16 +63,27 @@ export function AppProvider({ children }) {
     }
   }, []);
 
-  const addAppt = useCallback(async (appointment) => {
+ const addAppt = useCallback(async (appointment) => {
     try {
-      const created = await appointmentsApi.create(appointment);
-      setAppts((x) => [...x, created]);
-      return created;
+        const payload = {
+            client_id: appointment.clientId,
+            service_id: appointment.serviceId,
+            date: appointment.date,
+            time: appointment.time,
+        };
+
+        console.log('PAYLOAD DO AGENDAMENTO:', payload);
+
+        const created = await appointmentsApi.create(payload);
+
+        setAppts((x) => [...x, created]);
+
+        return created;
     } catch (e) {
-      console.error('Error creating appointment:', e);
-      throw e;
+        console.error('Error creating appointment:', e);
+        throw e;
     }
-  }, []);
+}, []);
 
   const addClient = useCallback(async (client) => {
     try {
