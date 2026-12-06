@@ -59,12 +59,12 @@ app.use((err, req, res, next) => {
     res.status(500).json({ error: 'Erro interno do servidor' });
 });
 
-// For local development
-if (process.env.NODE_ENV !== 'production') {
+// Start server locally or on Render
+if (process.env.NODE_ENV !== 'production' || process.env.RENDER) {
     const PORT = process.env.PORT || 3000;
+
     app.listen(PORT, () => {
         console.log(`🚀 Servidor rodando na porta ${PORT}`);
-        console.log(`📍 Health check: http://localhost:${PORT}/health`);
         console.log(`🌍 Ambiente: ${process.env.NODE_ENV || 'development'}`);
     });
 }
