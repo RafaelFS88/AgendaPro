@@ -1,7 +1,7 @@
 // API Service for AgendaPro Frontend
 const API_BASE = __DEV__
     ? 'http://192.168.1.19:3000/api'
-    : '/api';
+    : process.env.EXPO_PUBLIC_API_URL;
 
 class ApiError extends Error {
     constructor(message, status) {
