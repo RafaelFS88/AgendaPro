@@ -1,0 +1,12 @@
+{
+  "expo": {
+    "extra": {
+      "eas": {
+        "projectId": "356f237c-541a-472c-96d4-583f4c57c668"
+      }
+    },
+    "android": {
+      "package": "com.vennomprogramer.agendapro"
+    }
+  }
+}

@@ -4,7 +4,7 @@
     "slug": "AgendaPro",
     "version": "1.0.0",
     "orientation": "portrait",
-    "icon": "./assets/images/ícone de calendário.png",
+    "icon": "./assets/images/Ícone de Calendário, Relógio e A.png",
     "scheme": "agendapro",
     "userInterfaceStyle": "automatic",
     "ios": {
@@ -22,7 +22,7 @@
     },
     "web": {
       "output": "static",
-      "favicon": "./assets/images/ícone de calendário.png"
+      "favicon": "./assets/images/Ícone de Calendário, Relógio e A.png"
     },
     "plugins": [
       "expo-router",
@@ -30,7 +30,7 @@
         "expo-splash-screen",
         {
           "backgroundColor": "#208AEF",
-          "image": "./assets/images/ícone de calendário.png",
+          "image": "./assets/images/Ícone de Calendário, Relógio e A.png",
           "imageWidth": 76
         }
       ]
